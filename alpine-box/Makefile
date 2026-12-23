@@ -1,5 +1,5 @@
-BOX_NAME ?= local/alpine
-BOX := build/alpine.box
+BOX_NAME	?=	local/alpine
+BOX			:=	build/alpine-virtualbox.box
 
 .PHONY: all init validate build install clean
 

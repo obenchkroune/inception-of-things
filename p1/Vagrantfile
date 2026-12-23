@@ -1,6 +1,6 @@
 Vagrant.configure('2') do |config|
   config.vm.box = 'local/alpine'
-  config.vm.box_url = '../alpine-box/build/alpine.box'
+  config.vm.box_url = '../alpine-box/build/alpine-virtualbox.box'
 
   config.vm.provider 'virtualbox' do |vb|
     vb.memory = '512'

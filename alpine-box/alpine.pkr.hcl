@@ -46,7 +46,7 @@ build {
   }
 
   post-processor "vagrant" {
-    output               = "build/alpine.box"
+    output               = "build/alpine-{{ .Provider }}.box"
     vagrantfile_template = "Vagrantfile.box"
   }
 }
