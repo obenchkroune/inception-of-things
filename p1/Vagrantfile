@@ -1,0 +1,25 @@
+Vagrant.configure('2') do |config|
+  config.vm.box = 'local/alpine'
+  config.vm.box_url = '../alpine-box/build/alpine.box'
+
+  config.vm.provider 'virtualbox' do |vb|
+    vb.memory = '512'
+    vb.cpus = '1'
+  end
+
+  config.vm.define 'obenchkrS' do |server| # server
+    server.vm.hostname = 'obenchkrS'
+    server.vm.network 'private_network', ip: '192.168.56.110'
+    server.vm.provision 'shell', inline: <<-SHELL
+      #
+    SHELL
+  end
+
+  config.vm.define 'obenchkrSW' do |worker| # server worker
+    worker.vm.hostname = 'obenchkrSW'
+    worker.vm.network 'private_network', ip: '192.168.56.111'
+    server.vm.provision 'shell', inline: <<-SHELL
+      #
+    SHELL
+  end
+end
