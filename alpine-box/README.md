@@ -22,7 +22,9 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-The box uses Alpine's `sh`, OpenSSH and passwordless sudo. It omits Guest
+The `vagrant` user logs in with Bash. Scripts using `/bin/sh` still run
+under Alpine's BusyBox shell. The box includes OpenSSH and passwordless
+sudo. It omits Guest
 Additions and disables the default `/vagrant` share. Use it for local
 development: Vagrant replaces the public bootstrap key on first startup.
 
